@@ -25,3 +25,7 @@
 ## 실행
 
 `index.html`을 브라우저로 열거나, 정적 호스팅(GitHub Pages 등)에 그대로 올리면 됩니다.
+
+## 글꼴
+
+[Pretendard](https://github.com/orioncactus/pretendard)를 `fonts/`에 포함해 사용합니다 (SIL Open Font License 1.1, `fonts/LICENSE.txt`).
