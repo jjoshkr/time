@@ -51,9 +51,9 @@ const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString
 function defaults() {
   return {
     calendars: [
-      { id: uid(), name: '개인', color: COLORS[5], visible: true },
-      { id: uid(), name: '업무', color: COLORS[1], visible: true },
-      { id: uid(), name: '가족', color: COLORS[3], visible: true },
+      { id: uid(), name: '개인', color: COLORS[5], visible: true, created: 0 },
+      { id: uid(), name: '업무', color: COLORS[1], visible: true, created: 1 },
+      { id: uid(), name: '가족', color: COLORS[3], visible: true, created: 2 },
     ],
     events: [],
     todos: [],
@@ -66,7 +66,8 @@ function normalize(d) {
   const base = defaults();
   const str = (v) => typeof v === 'string';
   const calendars = d.calendars.filter((c) => c && str(c.id) && str(c.name))
-    .map((c) => ({ id: c.id, name: c.name, color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : COLORS[0], visible: c.visible !== false }));
+    .map((c) => ({ id: c.id, name: c.name, color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : COLORS[0], visible: c.visible !== false, created: Number(c.created) || 0 }))
+    .sort((a, b) => a.created - b.created);
   if (!calendars.length) return null;
   const ids = new Set(calendars.map((c) => c.id));
   const dateRe = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;
@@ -94,8 +95,13 @@ function normalize(d) {
 function load() {
   try { return normalize(JSON.parse(localStorage.getItem(KEY))) || defaults(); } catch { return defaults(); }
 }
-function save() {
+// Write to this browser only. save() also tells the sync layer something changed.
+function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { alert('저장 공간이 부족해 변경 사항을 저장하지 못했습니다.'); }
+}
+function save() {
+  persist();
+  if (window.haruSync) window.haruSync.changed();
 }
 
 let state = load();
@@ -574,7 +580,7 @@ $('#calForm').addEventListener('submit', (e) => {
   if (!name) { $('#calName').focus(); return; }
   const color = document.querySelector('input[name=calColor]:checked')?.value || COLORS[0];
   if (editingCal) Object.assign(editingCal, { name, color });
-  else state.calendars.push({ id: uid(), name, color, visible: true });
+  else state.calendars.push({ id: uid(), name, color, visible: true, created: Date.now() });
   save(); $('#calDlg').close(); render();
 });
 

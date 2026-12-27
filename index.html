@@ -31,13 +31,18 @@
     </section>
 
     <section>
+      <h3>동기화</h3>
+      <div id="syncBox"></div>
+    </section>
+
+    <section>
       <h3>데이터</h3>
       <div class="btn-row">
         <button id="exportBtn" class="btn" type="button">내보내기</button>
         <button id="importBtn" class="btn" type="button">가져오기</button>
         <input id="importFile" type="file" accept=".json,application/json" hidden>
       </div>
-      <p class="hint">모든 데이터는 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 내보내기 후 가져오세요.</p>
+      <p class="hint">데이터는 이 브라우저에 저장됩니다. 내보내기로 백업 파일을 만들 수 있습니다.</p>
     </section>
   </aside>
   <div id="scrim"></div>
@@ -133,6 +138,24 @@
   </form>
 </dialog>
 
+<dialog id="authDlg">
+  <form id="authForm">
+    <h2>로그인</h2>
+    <label>이메일<input id="authEmail" type="email" required autocomplete="email"></label>
+    <label>비밀번호 (6자 이상)<input id="authPass" type="password" required minlength="6" autocomplete="current-password"></label>
+    <p id="authMsg" class="form-msg" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button id="authSignUp" class="btn" type="button">새 계정 만들기</button>
+      <div class="spacer"></div>
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" type="submit">로그인</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
 <script src="app.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>
